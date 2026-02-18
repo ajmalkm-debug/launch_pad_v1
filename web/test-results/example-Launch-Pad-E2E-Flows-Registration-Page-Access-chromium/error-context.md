@@ -1,0 +1,53 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+    - img [ref=e8]
+  - alert [ref=e11]
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - img [ref=e17]
+      - generic [ref=e19]: Join LaunchPad
+      - generic [ref=e20]: Create your account to start your innovation journey.
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Full Name
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - textbox "Full Name" [ref=e29]:
+            - /placeholder: John Doe
+      - generic [ref=e30]:
+        - generic [ref=e31]: Email Address
+        - generic [ref=e32]:
+          - img [ref=e33]
+          - textbox "Email Address" [ref=e36]:
+            - /placeholder: john@university.edu
+      - generic [ref=e37]:
+        - generic [ref=e38]: I am a...
+        - combobox "I am a..." [ref=e39]:
+          - generic: Student Innovator
+          - img
+        - combobox [ref=e40]
+      - generic [ref=e41]:
+        - generic [ref=e42]: Department / Organization
+        - generic [ref=e43]:
+          - img [ref=e44]
+          - textbox "Department / Organization" [ref=e48]:
+            - /placeholder: e.g. Computer Science
+      - generic [ref=e49]:
+        - generic [ref=e50]: Password
+        - generic [ref=e51]:
+          - img [ref=e52]
+          - textbox "Password" [ref=e55]
+      - generic [ref=e56]:
+        - generic [ref=e57]: Confirm Password
+        - generic [ref=e58]:
+          - img [ref=e59]
+          - textbox "Confirm Password" [ref=e62]
+      - button "Create Account" [ref=e63]
+    - paragraph [ref=e65]:
+      - text: Already have an account?
+      - link "Sign In" [ref=e66] [cursor=pointer]:
+        - /url: /login
+```

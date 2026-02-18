@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+  INDUSTRY
+  ADMIN
+  DOC_TEAM
+}
+
+enum ProblemStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum ProjectStage {
+  IDEA
+  SCREENING
+  MENTOR_ASSIGNED
+  TEAM_FORMATION
+  FEASIBILITY
+  PROTOTYPE_PHASE_1
+  CLINICAL_VALIDATION
+  IP_FILING
+  INDUSTRY_DISCUSSION
+  PROTOTYPE_RELEASE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submittedProblems ProblemStatement[] @relation("CreatedProblems")
+  mentoredProjects  Project[]          @relation("MentoredProjects")
+  projects          ProjectMember[]
+}
+
+model ProblemStatement {
+  id          String        @id @default(uuid())
+  title       String
+  description String
+  specialty   String
+  clinicalBottleneck String?
+  currentWorkaround String?
+  whyImportedTechFails String?
+  estimatedPatientImpact String?
+  costBurden  String?
+  
+  status      ProblemStatus @default(SUBMITTED)
+  
+  createdById String
+  createdBy   User          @relation("CreatedProblems", fields: [createdById], references: [id])
+  
+  projects    Project[]
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Project {
+  id          String       @id @default(uuid())
+  title       String
+  
+  problemId   String
+  problem     ProblemStatement @relation(fields: [problemId], references: [id])
+  
+  stage       ProjectStage @default(IDEA)
+  
+  mentorId    String?
+  mentor      User?        @relation("MentoredProjects", fields: [mentorId], references: [id])
+  
+  members     ProjectMember[]
+  milestones  Milestone[]
+  
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String?  // Start-up role e.g. "Lead", "Developer"
+  
+  createdAt DateTime @default(now())
+}
+
+model Milestone {
+  id          String   @id @default(uuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id])
+  title       String
+  description String?
+  status      String   @default("PENDING") // Pending, In Progress, Completed
+  dueDate     DateTime?
+  completedAt DateTime?
+}

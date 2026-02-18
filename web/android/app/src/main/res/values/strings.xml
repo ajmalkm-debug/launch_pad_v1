@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Launch Pad</string>
+    <string name="title_activity_main">Launch Pad</string>
+    <string name="package_name">com.iedc.launchpad</string>
+    <string name="custom_url_scheme">com.iedc.launchpad</string>
+</resources>
